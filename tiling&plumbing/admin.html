@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gallery Admin | Vertex Tiling & Plumbing</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpath d='M18 3L31 10.5V25.5L18 33L5 25.5V10.5L18 3Z' stroke='%23182B49' stroke-width='2.5' fill='%23FFFFFF'/%3E%3Cpath d='M11 13L18 26L25 13' stroke='%23E86A33' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Cpath d='M18 9C18 9 15 12.5 15 14.5C15 16.1569 16.3431 17.5 18 17.5C19.6569 17.5 21 16.1569 21 14.5C21 12.5 18 9 18 9Z' fill='%232A9D8F'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="admin-page">
+  <header class="admin-header">
+    <div class="container">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">
+          <svg width="32" height="32" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18 3L31 10.5V25.5L18 33L5 25.5V10.5L18 3Z" stroke="#182B49" stroke-width="2.5" fill="none"/>
+            <path d="M11 13L18 26L25 13" stroke="#E86A33" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M18 9C18 9 15 12.5 15 14.5C15 16.1569 16.3431 17.5 18 17.5C19.6569 17.5 21 16.1569 21 14.5C21 12.5 18 9 18 9Z" fill="#2A9D8F"/>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <span class="brand-name">VERTEX</span>
+          <span class="brand-sub">TILING & PLUMBING</span>
+        </div>
+      </a>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <section class="admin-card">
+      <h1>Gallery Admin</h1>
+      <p>Upload a project photo with its title and service category.</p>
+
+      <form id="adminPinForm">
+        <div class="form-group">
+          <label for="adminPinInput">Admin PIN</label>
+          <input type="password" id="adminPinInput" autocomplete="current-password" required />
+        </div>
+        <button type="submit" class="btn btn-primary">Unlock Upload</button>
+        <p class="admin-status" id="pinStatus" role="status" aria-live="polite"></p>
+      </form>
+
+      <section id="uploadPanel" hidden>
+        <div class="form-group">
+          <label for="projectTitle">Project Title / Description</label>
+          <input type="text" id="projectTitle" maxlength="160" required />
+        </div>
+        <div class="form-group">
+          <label for="projectCategory">Service Category</label>
+          <select id="projectCategory">
+            <option value="tiling">Tiling</option>
+            <option value="plumbing">Plumbing</option>
+          </select>
+        </div>
+        <button type="button" class="btn btn-primary" id="openUploadWidget">Choose Image and Upload</button>
+        <p class="admin-status" id="uploadStatus" role="status" aria-live="polite"></p>
+      </section>
+
+      <p class="admin-security-note">
+        The PIN is a client-side convenience gate, not secure authentication. Restrict the unsigned upload preset in Cloudinary to images and a suitable file size.
+      </p>
+      <a class="admin-back-link" href="gallery.html">Return to Gallery</a>
+    </section>
+  </main>
+
+  <script src="https://upload-widget.cloudinary.com/latest/global/all.js"></script>
+  <script>
+    const YOUR_CLOUD_NAME = "mj34l07g";
+    const ADMIN_PIN = "julchitjohn";
+    const UNSIGNED_UPLOAD_PRESET = "vertex_unsigned";
+    const GALLERY_TAG = "vertex-gallery";
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const pinForm = document.getElementById("adminPinForm");
+      const pinInput = document.getElementById("adminPinInput");
+      const pinStatus = document.getElementById("pinStatus");
+      const uploadPanel = document.getElementById("uploadPanel");
+      const projectTitleInput = document.getElementById("projectTitle");
+      const projectCategoryInput = document.getElementById("projectCategory");
+      const openUploadWidgetButton = document.getElementById("openUploadWidget");
+      const uploadStatus = document.getElementById("uploadStatus");
+
+      pinForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+
+        if (ADMIN_PIN === "CHANGE_ME") {
+          pinStatus.textContent = "Set ADMIN_PIN in admin.html before using the upload page.";
+          return;
+        }
+
+        if (pinInput.value !== ADMIN_PIN) {
+          pinStatus.textContent = "That PIN is not correct.";
+          return;
+        }
+
+        pinForm.hidden = true;
+        uploadPanel.hidden = false;
+        projectTitleInput.focus();
+      });
+
+      openUploadWidgetButton.addEventListener("click", () => {
+        const title = projectTitleInput.value.trim();
+        const category = projectCategoryInput.value;
+
+        if (!title) {
+          uploadStatus.textContent = "Enter a project title or description first.";
+          projectTitleInput.focus();
+          return;
+        }
+
+        if (YOUR_CLOUD_NAME === "YOUR_CLOUD_NAME") {
+          uploadStatus.textContent = "Set YOUR_CLOUD_NAME in admin.html before uploading.";
+          return;
+        }
+
+        if (!window.cloudinary) {
+          uploadStatus.textContent = "Cloudinary Upload Widget could not be loaded. Refresh and try again.";
+          return;
+        }
+
+        uploadStatus.textContent = "";
+        const widget = window.cloudinary.createUploadWidget(
+          {
+            cloudName: YOUR_CLOUD_NAME,
+            uploadPreset: UNSIGNED_UPLOAD_PRESET,
+            sources: ["local"],
+            resourceType: "image",
+            multiple: false,
+            maxFiles: 1,
+            maxFileSize: 10 * 1024 * 1024,
+            clientAllowedFormats: ["jpg", "jpeg", "png", "webp"],
+            tags: [GALLERY_TAG, category],
+            context: { caption: title, category },
+          },
+          (error, result) => {
+            if (error) {
+              uploadStatus.textContent = `Upload failed: ${error.message || error}`;
+              return;
+            }
+
+            if (result && result.event === "success") {
+              uploadStatus.textContent =
+                `Uploaded "${title}". It may take up to 60 seconds to appear in the public gallery.`;
+              projectTitleInput.value = "";
+            }
+          }
+        );
+
+        widget.open();
+      });
+    });
+  </script>
+</body>
+</html>

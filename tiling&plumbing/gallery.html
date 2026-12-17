@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project Gallery | Vertex Tiling & Plumbing</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpath d='M18 3L31 10.5V25.5L18 33L5 25.5V10.5L18 3Z' stroke='%23182B49' stroke-width='2.5' fill='%23FFFFFF'/%3E%3Cpath d='M11 13L18 26L25 13' stroke='%23E86A33' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Cpath d='M18 9C18 9 15 12.5 15 14.5C15 16.1569 16.3431 17.5 18 17.5C19.6569 17.5 21 16.1569 21 14.5C21 12.5 18 9 18 9Z' fill='%232A9D8F'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">
+          <svg width="32" height="32" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18 3L31 10.5V25.5L18 33L5 25.5V10.5L18 3Z" stroke="#182B49" stroke-width="2.5" fill="none"/>
+            <path d="M11 13L18 26L25 13" stroke="#E86A33" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M18 9C18 9 15 12.5 15 14.5C15 16.1569 16.3431 17.5 18 17.5C19.6569 17.5 21 16.1569 21 14.5C21 12.5 18 9 18 9Z" fill="#2A9D8F"/>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <span class="brand-name">VERTEX</span>
+          <span class="brand-sub">TILING & PLUMBING</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html#home">Home</a>
+        <a href="index.html#services">Tiling & Plumbing</a>
+        <a href="gallery.html" class="active">Gallery</a>
+        <a href="index.html#partners">Partner With Us</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="https://wa.me/2348002348900" data-whatsapp-link target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+          <i class="fa-brands fa-whatsapp"></i> WhatsApp Chat
+        </a>
+        <a href="tel:+2348002348900" class="btn btn-call">
+          <i class="fa-solid fa-phone"></i> Call Now: +234 800 234 8900
+        </a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="projects-section gallery-page-section" id="gallery">
+      <div class="container">
+        <h1 class="section-label">PROJECT GALLERY</h1>
+        <div class="gallery-filters" role="group" aria-label="Filter gallery images">
+          <button type="button" class="gallery-filter active" data-category="all" aria-pressed="true">All</button>
+          <button type="button" class="gallery-filter" data-category="tiling" aria-pressed="false">Tiling</button>
+          <button type="button" class="gallery-filter" data-category="plumbing" aria-pressed="false">Plumbing</button>
+        </div>
+        <div class="projects-grid" id="projectsGrid">
+          <div class="project-item" data-category="tiling" data-fallback-project="true">
+            <img src="assets/project-marble-ensuite.svg" alt="Luxury ensuite with marble tile" />
+            <div class="project-info">
+              <h5>Luxury Ensuite - Marble Tile</h5>
+            </div>
+          </div>
+          <div class="project-item" data-category="tiling" data-fallback-project="true">
+            <img src="assets/project-kitchen-backsplash.svg" alt="Flawless kitchen backsplash" />
+            <div class="project-info">
+              <h5>Flawless Kitchen Backsplash</h5>
+            </div>
+          </div>
+          <div class="project-item" data-category="plumbing" data-fallback-project="true">
+            <img src="assets/project-plumbing.svg" alt="Full plumbing and fixture overhaul" />
+            <div class="project-info">
+              <h5>Full Plumbing & Fixture Overhaul</h5>
+            </div>
+          </div>
+          <div class="rating-card" id="reviews">
+            <p class="rating-heading">Trusted by over 1,500 homeowners.</p>
+            <div class="rating-row">
+              <div class="stars" aria-label="5 out of 5 stars">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+              </div>
+              <span class="rating-text">5.0 rating on Google</span>
+            </div>
+          </div>
+        </div>
+        <p class="gallery-status" id="galleryLoadStatus" role="status" aria-live="polite" hidden></p>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-overlay" id="reviewModal" aria-hidden="true">
+    <section class="modal-box" role="dialog" aria-modal="true" aria-labelledby="reviewModalTitle">
+      <button type="button" class="modal-close" id="closeReviewModal" aria-label="Close review form">&times;</button>
+      <h3 id="reviewModalTitle">Write a Review</h3>
+      <p>Share your experience. WhatsApp will open with your review ready to send.</p>
+      <form id="reviewForm">
+        <div class="form-group">
+          <label for="reviewName">Your Name (optional)</label>
+          <input type="text" id="reviewName" maxlength="80" autocomplete="name" placeholder="Your name" />
+        </div>
+        <div class="form-group">
+          <label for="reviewText">Your Review</label>
+          <textarea class="review-textarea" id="reviewText" rows="5" maxlength="1000" placeholder="Write your review here..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-whatsapp btn-block">
+          <i class="fa-brands fa-whatsapp"></i> Send Review on WhatsApp
+        </button>
+      </form>
+      <div class="form-success" id="reviewSuccess" hidden>
+        <i class="fa-solid fa-circle-check"></i>
+        <h4>Review Ready</h4>
+        <p>Your review is ready in WhatsApp. Press Send there to submit it.</p>
+      </div>
+    </section>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="index.html" class="logo footer-logo">
+            <div class="logo-icon">
+              <svg width="32" height="32" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M18 3L31 10.5V25.5L18 33L5 25.5V10.5L18 3Z" stroke="#FFFFFF" stroke-width="2.5" fill="none"/>
+                <path d="M11 13L18 26L25 13" stroke="#E86A33" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M18 9C18 9 15 12.5 15 14.5C15 16.1569 16.3431 17.5 18 17.5C19.6569 17.5 21 16.1569 21 14.5C21 12.5 18 9 18 9Z" fill="#2A9D8F"/>
+              </svg>
+            </div>
+            <div class="logo-text">
+              <span class="brand-name text-white">VERTEX</span>
+              <span class="brand-sub">TILING & PLUMBING</span>
+            </div>
+          </a>
+          <p class="footer-desc">
+            Based in Plateau State, our licensed and insured team delivers precision tiling and 24/7 emergency plumbing services across all 36 states of Nigeria.
+          </p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="https://wa.me/2348002348900" data-whatsapp-link target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html#home">Home</a></li>
+            <li><a href="index.html#plumbing">Plumbing Services</a></li>
+            <li><a href="index.html#tiling">Tiling & Stonework</a></li>
+            <li><a href="gallery.html">Recent Projects</a></li>
+            <li><a href="#reviewModal" class="review-trigger">Customer Reviews</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Our Services</h4>
+          <ul class="footer-links">
+            <li><a href="index.html#services">24/7 Emergency Plumbing</a></li>
+            <li><a href="index.html#services">Full Bathroom Remodels</a></li>
+            <li><a href="index.html#services">Kitchen Backsplash Tiling</a></li>
+            <li><a href="index.html#services">Leak Detection & Pipe Repair</a></li>
+            <li><a href="index.html#services">Floor & Outdoor Patio Tiling</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Plateau State Contact & 24/7 Emergency Hours</h4>
+          <ul class="footer-contact">
+            <li><i class="fa-solid fa-phone"></i><a href="tel:+2348002348900">+234 (0) 800 234 8900</a></li>
+            <li><i class="fa-brands fa-whatsapp"></i><a href="https://wa.me/2348002348900" data-whatsapp-link target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a></li>
+            <li><i class="fa-solid fa-location-dot"></i><span>Plateau State, Nigeria — serving all 36 states</span></li>
+            <li><i class="fa-solid fa-clock"></i><span>Mon–Sat: 8:00 AM – 6:00 PM<br><strong class="emergency-tag">Emergency Plumbing: 24/7</strong></span></li>
+            <li><i class="fa-solid fa-handshake"></i><a href="index.html#partners">Partner With Us (Homes, Schools & Hotels)</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Vertex Tiling & Plumbing. All rights reserved.</p>
+        <p class="dev-credit">
+          Built by [Developer Name] •
+          <a href="https://wa.me/2349070717108" target="_blank" rel="noopener noreferrer" class="dev-whatsapp">
+            <i class="fa-brands fa-whatsapp"></i> WhatsApp: 09070717108
+          </a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

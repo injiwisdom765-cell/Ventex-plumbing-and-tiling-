@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vertex Tiling & Plumbing</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpath d='M18 3L31 10.5V25.5L18 33L5 25.5V10.5L18 3Z' stroke='%23182B49' stroke-width='2.5' fill='%23FFFFFF'/%3E%3Cpath d='M11 13L18 26L25 13' stroke='%23E86A33' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Cpath d='M18 9C18 9 15 12.5 15 14.5C15 16.1569 16.3431 17.5 18 17.5C19.6569 17.5 21 16.1569 21 14.5C21 12.5 18 9 18 9Z' fill='%232A9D8F'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Header & Navigation -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <!-- Brand Logo -->
+      <a href="#" class="logo">
+        <div class="logo-icon">
+          <svg width="32" height="32" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18 3L31 10.5V25.5L18 33L5 25.5V10.5L18 3Z" stroke="#182B49" stroke-width="2.5" fill="none"/>
+            <path d="M11 13L18 26L25 13" stroke="#E86A33" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M18 9C18 9 15 12.5 15 14.5C15 16.1569 16.3431 17.5 18 17.5C19.6569 17.5 21 16.1569 21 14.5C21 12.5 18 9 18 9Z" fill="#2A9D8F"/>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <span class="brand-name">VERTEX</span>
+          <span class="brand-sub">TILING & PLUMBING</span>
+        </div>
+      </a>
+
+      <!-- Navigation Links -->
+      <nav class="nav-links" id="navLinks">
+        <a href="#home" class="active">Home</a>
+        <a href="#services">Tiling & Plumbing</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="#partners">Partner With Us</a>
+      </nav>
+
+      <!-- Action Buttons -->
+      <div class="nav-actions">
+        <a href="https://wa.me/2348002348900" data-whatsapp-link target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+          <i class="fa-brands fa-whatsapp"></i> WhatsApp Chat
+        </a>
+        <a href="tel:+2348002348900" class="btn btn-call">
+          <i class="fa-solid fa-phone"></i> Call Now: +234 800 234 8900
+        </a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="hero-grid">
+      <!-- Left Hero Image -->
+      <div class="hero-image">
+        <img src="assets/hero-kitchen-bath.jpg" alt="Kitchen and bathroom tile renovations" />
+      </div>
+
+      <!-- Right Dark Navy Content Panel -->
+      <div class="hero-content">
+        <div class="hero-inner">
+          <div class="hero-badge">
+            <i class="fa-solid fa-star"></i> CERTIFIED LOCAL TRADESPEOPLE
+          </div>
+          <h1>Expert Tiling &<br>Reliable Plumbing<br>Services</h1>
+          <p>
+            From emergency leak repairs to luxury bathroom renovations—licensed, insured, and built to last. Serving your home and business 24/7.
+          </p>
+
+          <div class="hero-buttons">
+            <button class="btn btn-primary" id="openQuoteModal">
+              Request a Free Quote <i class="fa-solid fa-arrow-right"></i>
+            </button>
+            <a href="tel:+2348002348900" class="btn btn-outline">
+              24/7 Emergency Plumber <i class="fa-solid fa-phone-volume"></i>
+            </a>
+          </div>
+
+          <div class="hero-trust">
+            <span><i class="fa-solid fa-check"></i> Licensed & Insured</span>
+            <span class="dot">•</span>
+            <span><i class="fa-solid fa-check"></i> 100% Satisfaction Guarantee</span>
+            <span class="dot">•</span>
+            <span><i class="fa-solid fa-star star-gold"></i> 4.9/5 (240+ Reviews)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Cards Section -->
+  <section class="services-section" id="services">
+    <div class="container">
+      <h2 class="services-heading">Tiling & Plumbing Services</h2>
+      <div class="services-grid">
+        <div class="service-card" id="plumbing">
+          <div class="service-icon">
+            <i class="fa-solid fa-wrench"></i>
+          </div>
+          <h3>Emergency Plumbing</h3>
+          <p>24/7 leak repairs, burst pipes, drain cleaning, and water heater installations.</p>
+          <a href="#quote" class="learn-more quote-trigger" data-service="Emergency Plumbing">
+            Learn More <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <div class="service-card" id="tiling">
+          <div class="service-icon">
+            <i class="fa-solid fa-border-all"></i>
+          </div>
+          <h3>Custom Floor & Wall Tiling</h3>
+          <p>Precision ceramic, porcelain, and natural stone installation for kitchens, bathrooms, and patios.</p>
+          <a href="#quote" class="learn-more quote-trigger" data-service="Custom Floor & Wall Tiling">
+            Learn More <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">
+            <i class="fa-solid fa-bath"></i>
+          </div>
+          <h3>Full Bathroom Remodels</h3>
+          <p>Complete design-to-finish renovations combining expert tiling and flawless plumbing fixture installations.</p>
+          <a href="#quote" class="learn-more quote-trigger" data-service="Full Bathroom Remodels">
+            Learn More <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Partner With Us Section -->
+  <section class="partners-section" id="partners" hidden>
+    <div class="container">
+      <div class="partners-box">
+        <div class="partners-header">
+          <span class="section-label">PARTNER WITH US</span>
+          <h2>Ongoing Tiling & Plumbing Care for Properties</h2>
+          <p>
+            Flexible service agreements and priority response for homes, schools, offices, hotels, and real estate developers. Based in Plateau State and serving all 36 states of Nigeria.
+          </p>
+        </div>
+
+        <div class="partners-grid">
+          <div class="partner-card">
+            <i class="fa-solid fa-house"></i>
+            <h3>Homes</h3>
+            <p>Preventive checks, bathroom upgrades, and rapid leak repairs.</p>
+          </div>
+          <div class="partner-card">
+            <i class="fa-solid fa-school"></i>
+            <h3>Schools</h3>
+            <p>Safe restroom maintenance, drainage care, and high-traffic tiling.</p>
+          </div>
+          <div class="partner-card">
+            <i class="fa-solid fa-building"></i>
+            <h3>Offices</h3>
+            <p>Scheduled upkeep and off-hours repairs with minimal disruption.</p>
+          </div>
+          <div class="partner-card">
+            <i class="fa-solid fa-hotel"></i>
+            <h3>Hotels & Short-Lets</h3>
+            <p>Fast room turnarounds, fixture swaps, and guest-ready finishes.</p>
+          </div>
+        </div>
+
+        <div class="partners-cta">
+          <button type="button" class="btn btn-primary quote-trigger" data-service="Commercial Partnership / Maintenance">
+            Request a Partnership Quote <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Free Quote Modal -->
+  <div class="modal-overlay" id="quoteModal">
+    <div class="modal-box">
+      <button class="modal-close" id="closeQuoteModal">&times;</button>
+      <h3>Request a Free Quote</h3>
+      <p>Fill out your details and our team will call you back within 15 minutes.</p>
+      <form id="quoteForm">
+        <div class="form-group">
+          <label for="fullName">Full Name</label>
+          <input type="text" id="fullName" placeholder="John Doe" required />
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" placeholder="e.g. 0800 000 0000" required />
+        </div>
+        <div class="form-group">
+          <label for="serviceType">Service Needed</label>
+          <select id="serviceType">
+            <option value="Emergency Plumbing">Emergency Plumbing</option>
+            <option value="Custom Floor & Wall Tiling">Custom Floor & Wall Tiling</option>
+            <option value="Full Bathroom Remodels">Full Bathroom Remodels</option>
+            <option value="Commercial Partnership / Maintenance">Commercial Partnership / Maintenance</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="form-group" id="customServiceGroup" hidden>
+          <label for="customService">Please specify your service</label>
+          <input type="text" id="customService" placeholder="Enter the service you need" />
+        </div>
+        <div class="form-group">
+          <label for="details">Project Details</label>
+          <textarea id="details" rows="3" placeholder="Briefly describe your plumbing or tiling project..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-whatsapp btn-block">
+          <i class="fa-brands fa-whatsapp"></i> Send Request on WhatsApp
+        </button>
+      </form>
+      <div class="form-success" id="formSuccess" style="display: none;">
+        <i class="fa-solid fa-circle-check"></i>
+        <h4>WhatsApp Message Ready</h4>
+        <p>Your quote request is ready in WhatsApp. Press Send there to submit it.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="reviewModal" aria-hidden="true">
+    <section class="modal-box" role="dialog" aria-modal="true" aria-labelledby="reviewModalTitle">
+      <button type="button" class="modal-close" id="closeReviewModal" aria-label="Close review form">&times;</button>
+      <h3 id="reviewModalTitle">Write a Review</h3>
+      <p>Share your experience. WhatsApp will open with your review ready to send.</p>
+      <form id="reviewForm">
+        <div class="form-group">
+          <label for="reviewName">Your Name (optional)</label>
+          <input type="text" id="reviewName" maxlength="80" autocomplete="name" placeholder="Your name" />
+        </div>
+        <div class="form-group">
+          <label for="reviewText">Your Review</label>
+          <textarea class="review-textarea" id="reviewText" rows="5" maxlength="1000" placeholder="Write your review here..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-whatsapp btn-block">
+          <i class="fa-brands fa-whatsapp"></i> Send Review on WhatsApp
+        </button>
+      </form>
+      <div class="form-success" id="reviewSuccess" hidden>
+        <i class="fa-solid fa-circle-check"></i>
+        <h4>Review Ready</h4>
+        <p>Your review is ready in WhatsApp. Press Send there to submit it.</p>
+      </div>
+    </section>
+  </div>
+
+    <!-- Footer Section -->
+  <footer class="footer" id="about">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Column 1: Brand & Trust -->
+        <div class="footer-col">
+          <a href="#" class="logo footer-logo">
+            <div class="logo-icon">
+              <svg width="32" height="32" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M18 3L31 10.5V25.5L18 33L5 25.5V10.5L18 3Z" stroke="#FFFFFF" stroke-width="2.5" fill="none"/>
+                <path d="M11 13L18 26L25 13" stroke="#E86A33" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M18 9C18 9 15 12.5 15 14.5C15 16.1569 16.3431 17.5 18 17.5C19.6569 17.5 21 16.1569 21 14.5C21 12.5 18 9 18 9Z" fill="#2A9D8F"/>
+              </svg>
+            </div>
+            <div class="logo-text">
+              <span class="brand-name text-white">VERTEX</span>
+              <span class="brand-sub">TILING & PLUMBING</span>
+            </div>
+          </a>
+          <p class="footer-desc">
+            Based in Plateau State, our licensed and insured team delivers precision tiling and 24/7 emergency plumbing services across all 36 states of Nigeria.
+          </p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="https://wa.me/2348002348900" data-whatsapp-link target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+          </div>
+        </div>
+
+        <!-- Column 2: Quick Links -->
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#plumbing">Plumbing Services</a></li>
+            <li><a href="#tiling">Tiling & Stonework</a></li>
+            <li><a href="gallery.html">Recent Projects</a></li>
+            <li><a href="#reviewModal" class="review-trigger">Customer Reviews</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Core Services -->
+        <div class="footer-col">
+          <h4>Our Services</h4>
+          <ul class="footer-links">
+            <li><a href="#quote" class="quote-trigger" data-service="Emergency Plumbing">24/7 Emergency Plumbing</a></li>
+            <li><a href="#quote" class="quote-trigger" data-service="Full Bathroom Remodels">Full Bathroom Remodels</a></li>
+            <li><a href="#quote" class="quote-trigger" data-service="Custom Floor & Wall Tiling">Kitchen Backsplash Tiling</a></li>
+            <li><a href="#quote" class="quote-trigger" data-service="Emergency Plumbing">Leak Detection & Pipe Repair</a></li>
+            <li><a href="#quote" class="quote-trigger" data-service="Custom Floor & Wall Tiling">Floor & Outdoor Patio Tiling</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 4: Contact & Hours -->
+        <div class="footer-col">
+          <h4>Plateau State Contact & 24/7 Emergency Hours</h4>
+          <ul class="footer-contact">
+            <li>
+              <i class="fa-solid fa-phone"></i>
+              <a href="tel:+2348002348900">+234 (0) 800 234 8900</a>
+            </li>
+            <li>
+              <i class="fa-brands fa-whatsapp"></i>
+              <a href="https://wa.me/2348002348900" data-whatsapp-link target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
+            </li>
+            <li>
+              <i class="fa-solid fa-location-dot"></i>
+              <span>Plateau State, Nigeria — serving all 36 states</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-clock"></i>
+              <span>Mon–Sat: 8:00 AM – 6:00 PM<br><strong class="emergency-tag">Emergency Plumbing: 24/7</strong></span>
+            </li>
+            <li>
+              <i class="fa-solid fa-handshake"></i>
+              <a href="#partners">Partner With Us (Homes, Schools & Hotels)</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Bottom Bar with Developer WhatsApp Link -->
+      <div class="footer-bottom">
+        <p>&copy; 2026 Vertex Tiling & Plumbing. All rights reserved.</p>
+        <p class="dev-credit">
+          Built by [Developer Name] •
+          <a href="https://wa.me/2349070717108" target="_blank" rel="noopener noreferrer" class="dev-whatsapp">
+            <i class="fa-brands fa-whatsapp"></i> WhatsApp: 09070717108
+          </a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+
+  <script src="script.js"></script>
+</body>
+</html>
