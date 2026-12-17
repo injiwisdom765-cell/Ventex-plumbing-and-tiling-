@@ -29,35 +29,46 @@
   <main class="admin-main">
     <section class="admin-card">
       <h1>Gallery Admin</h1>
-      <p>Upload a project photo with its title and service category.</p>
+      <p>Upload new projects or remove uploaded photos from the public gallery.</p>
 
-      <form id="adminPinForm">
+      <form id="adminLoginForm">
         <div class="form-group">
-          <label for="adminPinInput">Admin PIN</label>
-          <input type="password" id="adminPinInput" autocomplete="current-password" required />
+          <label for="adminPasswordInput">Gallery admin password</label>
+          <input type="password" id="adminPasswordInput" autocomplete="current-password" required />
         </div>
-        <button type="submit" class="btn btn-primary">Unlock Upload</button>
-        <p class="admin-status" id="pinStatus" role="status" aria-live="polite"></p>
+        <button type="submit" class="btn btn-primary">Open Gallery Manager</button>
+        <p class="admin-status" id="loginStatus" role="status" aria-live="polite"></p>
       </form>
 
-      <section id="uploadPanel" hidden>
-        <div class="form-group">
-          <label for="projectTitle">Project Title / Description</label>
-          <input type="text" id="projectTitle" maxlength="160" required />
-        </div>
-        <div class="form-group">
-          <label for="projectCategory">Service Category</label>
-          <select id="projectCategory">
-            <option value="tiling">Tiling</option>
-            <option value="plumbing">Plumbing</option>
-          </select>
-        </div>
-        <button type="button" class="btn btn-primary" id="openUploadWidget">Choose Image and Upload</button>
-        <p class="admin-status" id="uploadStatus" role="status" aria-live="polite"></p>
+      <section id="adminPanel" hidden>
+        <section class="admin-upload-section">
+          <h2>Upload a project</h2>
+          <div class="form-group">
+            <label for="projectTitle">Project Title / Description</label>
+            <input type="text" id="projectTitle" maxlength="160" />
+          </div>
+          <div class="form-group">
+            <label for="projectCategory">Service Category</label>
+            <select id="projectCategory">
+              <option value="tiling">Tiling</option>
+              <option value="plumbing">Plumbing</option>
+            </select>
+          </div>
+          <button type="button" class="btn btn-primary" id="openUploadWidget">Choose Image and Upload</button>
+          <p class="admin-status" id="uploadStatus" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="admin-gallery-manager">
+          <h2>Uploaded gallery images</h2>
+          <button type="button" class="btn btn-primary" id="refreshGallery">Refresh Images</button>
+          <p class="admin-status" id="galleryManagerStatus" role="status" aria-live="polite"></p>
+          <div id="adminGalleryItems" class="admin-gallery-list"></div>
+          <button type="button" class="btn btn-primary" id="loadMoreGallery" hidden>Load More</button>
+        </section>
       </section>
 
       <p class="admin-security-note">
-        The PIN is a client-side convenience gate, not secure authentication. Restrict the unsigned upload preset in Cloudinary to images and a suitable file size.
+        Set the API credentials and a strong admin password as Cloudflare Pages secrets before using this page. The upload widget uses an unsigned Cloudinary preset; restrict that preset to images and a suitable file size.
       </p>
       <a class="admin-back-link" href="gallery.html">Return to Gallery</a>
     </section>
@@ -66,36 +77,139 @@
   <script src="https://upload-widget.cloudinary.com/latest/global/all.js"></script>
   <script>
     const YOUR_CLOUD_NAME = "mj34l07g";
-    const ADMIN_PIN = "julchitjohn";
     const UNSIGNED_UPLOAD_PRESET = "vertex_unsigned";
     const GALLERY_TAG = "vertex-gallery";
 
     document.addEventListener("DOMContentLoaded", () => {
-      const pinForm = document.getElementById("adminPinForm");
-      const pinInput = document.getElementById("adminPinInput");
-      const pinStatus = document.getElementById("pinStatus");
-      const uploadPanel = document.getElementById("uploadPanel");
+      const loginForm = document.getElementById("adminLoginForm");
+      const passwordInput = document.getElementById("adminPasswordInput");
+      const loginStatus = document.getElementById("loginStatus");
+      const adminPanel = document.getElementById("adminPanel");
       const projectTitleInput = document.getElementById("projectTitle");
       const projectCategoryInput = document.getElementById("projectCategory");
       const openUploadWidgetButton = document.getElementById("openUploadWidget");
       const uploadStatus = document.getElementById("uploadStatus");
+      const galleryManagerStatus = document.getElementById("galleryManagerStatus");
+      const galleryItems = document.getElementById("adminGalleryItems");
+      const refreshGalleryButton = document.getElementById("refreshGallery");
+      const loadMoreGalleryButton = document.getElementById("loadMoreGallery");
+      let adminPassword = "";
+      let nextCursor = null;
 
-      pinForm.addEventListener("submit", (event) => {
+      const galleryRequest = async (method, body, query = "") => {
+        const response = await fetch(`/api/gallery${query}`, {
+          method,
+          headers: {
+            Authorization: `Bearer ${adminPassword}`,
+            ...(body ? { "Content-Type": "application/json" } : {}),
+          },
+          ...(body ? { body: JSON.stringify(body) } : {}),
+        });
+
+        let result;
+        try {
+          result = await response.json();
+        } catch {
+          throw new Error("The gallery service returned an invalid response.");
+        }
+
+        if (!response.ok) {
+          throw new Error(result.error || `Gallery request failed (${response.status}).`);
+        }
+        return result;
+      };
+
+      const renderGalleryPage = async (cursor = null, append = false) => {
+        galleryManagerStatus.textContent = "Loading gallery images...";
+        loadMoreGalleryButton.hidden = true;
+        const query = cursor ? `?cursor=${encodeURIComponent(cursor)}` : "";
+        const response = await galleryRequest("GET", null, query);
+        const resources = response.resources;
+
+        if (!append) {
+          galleryItems.replaceChildren();
+        }
+        if (resources.length === 0 && !append) {
+          galleryManagerStatus.textContent = "There are no uploaded images in the gallery.";
+        } else {
+          galleryManagerStatus.textContent = "";
+        }
+
+        resources.forEach((resource) => {
+          const item = document.createElement("article");
+          item.className = "admin-gallery-item";
+
+          const image = document.createElement("img");
+          image.src = resource.secure_url;
+          image.alt = resource.title;
+          image.loading = "lazy";
+
+          const details = document.createElement("div");
+          details.className = "admin-gallery-details";
+          const title = document.createElement("strong");
+          title.textContent = resource.title;
+          const category = document.createElement("span");
+          category.textContent = resource.category;
+          details.append(title, category);
+
+          const deleteButton = document.createElement("button");
+          deleteButton.type = "button";
+          deleteButton.className = "btn btn-primary admin-delete-button";
+          deleteButton.textContent = "Delete";
+          deleteButton.addEventListener("click", async () => {
+            if (!window.confirm(`Permanently delete "${resource.title}" from the gallery?`)) {
+              return;
+            }
+
+            deleteButton.disabled = true;
+            galleryManagerStatus.textContent = `Deleting "${resource.title}"...`;
+            try {
+              await galleryRequest("DELETE", { publicId: resource.public_id });
+              item.remove();
+              galleryManagerStatus.textContent =
+                `"${resource.title}" was deleted. It may take a few seconds to disappear from the public gallery.`;
+            } catch (error) {
+              galleryManagerStatus.textContent = error.message;
+              deleteButton.disabled = false;
+            }
+          });
+
+          item.append(image, details, deleteButton);
+          galleryItems.append(item);
+        });
+
+        nextCursor = response.next_cursor || null;
+        loadMoreGalleryButton.hidden = !nextCursor;
+      };
+
+      loginForm.addEventListener("submit", async (event) => {
         event.preventDefault();
-
-        if (ADMIN_PIN === "CHANGE_ME") {
-          pinStatus.textContent = "Set ADMIN_PIN in admin.html before using the upload page.";
-          return;
+        adminPassword = passwordInput.value;
+        loginStatus.textContent = "Checking password...";
+        try {
+          await renderGalleryPage();
+          passwordInput.value = "";
+          loginForm.hidden = true;
+          adminPanel.hidden = false;
+          projectTitleInput.focus();
+        } catch (error) {
+          adminPassword = "";
+          loginStatus.textContent = error.message;
         }
+      });
 
-        if (pinInput.value !== ADMIN_PIN) {
-          pinStatus.textContent = "That PIN is not correct.";
-          return;
+      refreshGalleryButton.addEventListener("click", () => {
+        renderGalleryPage().catch((error) => {
+          galleryManagerStatus.textContent = error.message;
+        });
+      });
+
+      loadMoreGalleryButton.addEventListener("click", () => {
+        if (nextCursor) {
+          renderGalleryPage(nextCursor, true).catch((error) => {
+            galleryManagerStatus.textContent = error.message;
+          });
         }
-
-        pinForm.hidden = true;
-        uploadPanel.hidden = false;
-        projectTitleInput.focus();
       });
 
       openUploadWidgetButton.addEventListener("click", () => {
@@ -105,11 +219,6 @@
         if (!title) {
           uploadStatus.textContent = "Enter a project title or description first.";
           projectTitleInput.focus();
-          return;
-        }
-
-        if (YOUR_CLOUD_NAME === "YOUR_CLOUD_NAME") {
-          uploadStatus.textContent = "Set YOUR_CLOUD_NAME in admin.html before uploading.";
           return;
         }
 
@@ -142,6 +251,7 @@
               uploadStatus.textContent =
                 `Uploaded "${title}". It may take up to 60 seconds to appear in the public gallery.`;
               projectTitleInput.value = "";
+              refreshGalleryButton.click();
             }
           }
         );
