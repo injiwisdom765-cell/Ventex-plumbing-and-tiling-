@@ -61,7 +61,7 @@ async function cloudinaryRequest(env, path, init = {}) {
   if (!response.ok) {
     console.error("Cloudinary API returned status", response.status);
     const message = response.status === 401
-      ? "Cloudinary rejected the API credentials. Check the Pages secrets."
+      ? "Cloudinary rejected the API credentials. Check the Worker secrets."
       : `Cloudinary request failed (${response.status}).`;
     return { error: json({ error: message }, 502) };
   }
@@ -72,7 +72,7 @@ async function cloudinaryRequest(env, path, init = {}) {
 function requireAdmin(request, env) {
   if (!isConfigured(env)) {
     return json({
-      error: "Configure the Cloudinary credentials and a gallery admin password (at least 16 characters) in Cloudflare Pages secrets.",
+      error: "Configure the Cloudinary credentials and a gallery admin password (at least 16 characters) in Cloudflare Worker secrets.",
     }, 503);
   }
   if (!authorize(request, env)) {

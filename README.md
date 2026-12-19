@@ -12,6 +12,7 @@ Static website for Vertex Tiling & Plumbing.
 4. To use a custom domain, open the Worker’s **Settings → Domains & Routes** settings.
 
 Wrangler reads `wrangler.jsonc` and deploys the static files from `tiling-and-plumbing/`.
+The Worker entrypoint (`worker.js`) routes `/api/gallery` requests to the existing gallery handler in `functions/api/gallery.js` (GET lists images; DELETE removes one); all other requests are served from the static assets.
 
 ### Deploy from a terminal instead
 
